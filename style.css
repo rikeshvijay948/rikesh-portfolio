@@ -106,6 +106,27 @@ body {
   outline-offset: 3px;
 }
 
+/* Skip to Main Content Link for Keyboard & Screen Reader Users */
+.skip-to-content {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 4000;
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  background: var(--apple-blue);
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: var(--apple-shadow-md);
+  transition: top 0.2s var(--apple-ease);
+}
+
+.skip-to-content:focus-visible {
+  top: 16px;
+}
+
 /* Smooth Minimalist Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;

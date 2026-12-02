@@ -397,9 +397,12 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
 
+    let lastModalTrigger = null;
+
     const openDetailsModal = (projectId) => {
       const project = PROJECTS_DATA.find(p => p.id === projectId);
       if (!project || !sheetBackdrop) return;
+      lastModalTrigger = document.activeElement;
 
       const modalContainer = document.getElementById('modal-dynamic-content');
       const featuresHtml = project.features
@@ -436,13 +439,20 @@ document.addEventListener('DOMContentLoaded', () => {
       `;
 
       sheetBackdrop.classList.add('active');
+      sheetBackdrop.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
+      sheetCloseBtn?.focus();
     };
 
     const closeDetailsModal = () => {
       if (!sheetBackdrop) return;
       sheetBackdrop.classList.remove('active');
+      sheetBackdrop.setAttribute('aria-hidden', 'true');
       document.body.style.overflow = '';
+      if (lastModalTrigger && typeof lastModalTrigger.focus === 'function') {
+        lastModalTrigger.focus();
+      }
+      lastModalTrigger = null;
     };
 
     sheetCloseBtn?.addEventListener('click', closeDetailsModal);
@@ -646,6 +656,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let selectedIndex = 0;
     let currentFiltered = [...actions];
+    let lastPaletteTrigger = null;
 
     const renderList = (filtered) => {
       currentFiltered = filtered;
@@ -675,7 +686,9 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     const openPalette = () => {
+      lastPaletteTrigger = document.activeElement;
       backdrop.classList.add('active');
+      backdrop.setAttribute('aria-hidden', 'false');
       input.value = '';
       selectedIndex = 0;
       renderList(actions);
@@ -685,7 +698,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const closePalette = () => {
       backdrop.classList.remove('active');
+      backdrop.setAttribute('aria-hidden', 'true');
       document.body.style.overflow = '';
+      if (lastPaletteTrigger && typeof lastPaletteTrigger.focus === 'function') {
+        lastPaletteTrigger.focus();
+      }
+      lastPaletteTrigger = null;
     };
 
     triggerBtn?.addEventListener('click', openPalette);
@@ -707,11 +725,14 @@ document.addEventListener('DOMContentLoaded', () => {
         openPalette();
       } else if (e.key === 'Escape') {
         if (backdrop.classList.contains('active')) closePalette();
-        if (mobileDrawer?.classList.contains('open')) {
-          mobileDrawer.classList.remove('open');
-          if (mobileToggle) {
-            mobileToggle.setAttribute('aria-expanded', 'false');
-            mobileToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+        const mobileDrawerEl = document.getElementById('mobile-drawer');
+        const mobileToggleEl = document.getElementById('mobile-nav-toggle');
+        if (mobileDrawerEl?.classList.contains('open')) {
+          mobileDrawerEl.classList.remove('open');
+          if (mobileToggleEl) {
+            mobileToggleEl.setAttribute('aria-expanded', 'false');
+            mobileToggleEl.innerHTML = '<i class="fa-solid fa-bars"></i>';
+            mobileToggleEl.focus();
           }
         }
       }
