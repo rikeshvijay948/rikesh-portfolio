@@ -6,6 +6,22 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ---
 
+## [1.2.9] - 2026-12-02
+
+### Added
+- **Accessibility & Focus Management**:
+  - Added `.skip-to-content` link targeting `#main-content` for keyboard navigation.
+  - Synchronized `aria-hidden` state and focus restoration on Command Palette and Project Details modals.
+- **Interactive Terminal Console Upgrades**:
+  - Added `Tab` prefix autocompletion and `Ctrl+L` viewport clear shortcut in `#terminal-input`.
+  - Added `whoami` and `uname` shell commands and updated `help` output.
+- **Documentation (`docs/KEYBOARD_SHORTCUTS.md`)**:
+  - Added complete reference table for global keyboard shortcuts, Command Palette navigation, and Developer Console commands.
+
+### Fixed
+- **Mobile Drawer Dismissal**:
+  - Resolved `ReferenceError` on `Escape` key dismissal by querying `#mobile-drawer` and `#mobile-nav-toggle` in handler scope and restoring toggle focus.
+
 ## [1.2.8] - 2026-11-19
 
 ### Added
