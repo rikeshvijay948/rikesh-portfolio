@@ -493,9 +493,11 @@ document.addEventListener('DOMContentLoaded', () => {
           • <strong>projects</strong>     : List Cattle Breed AI, ResQNet, E-Commerce, To-Do App<br>
           • <strong>certifications</strong>: Show NPTEL, PSG Tech, CSC & Coursera credentials<br>
           • <strong>contact</strong>      : Print direct phone, email & LinkedIn<br>
+          • <strong>whoami</strong>       : Print active user & role identity<br>
+          • <strong>uname</strong>        : Display workstation platform summary<br>
           • <strong>sudo hire</strong>    : Placement recruitment verification<br>
           • <strong>date</strong>         : Print current system timestamp<br>
-          • <strong>clear</strong>        : Wipe terminal output
+          • <strong>clear</strong>        : Wipe terminal output (or press Ctrl+L)
         </div>`,
       about: () => `
         <div class="term-res-body">
@@ -544,6 +546,8 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="term-res-body" style="color: #30d158; font-weight: 600;">
           [PLACEMENT PROTOCOL: VERIFIED] Candidate Rikesh V (KSRCE CSE, CGPA: 8.12) has been flagged as a top engineering candidate for AI Systems & Software roles!
         </div>`,
+      whoami: () => `<div class="term-res-body">rikesh (Rikesh V • AI Systems &amp; Software Engineer, K.S.R. College of Engineering)</div>`,
+      uname: () => `<div class="term-res-body">RikeshOS 1.2.9 Portfolio-WebKit (ES6+/HTML5/CSS3) x86_64</div>`,
       date: () => `<div class="term-res-body">${new Date().toUTCString()}</div>`,
       clear: () => {
         termWindow.innerHTML = `
@@ -608,6 +612,24 @@ document.addEventListener('DOMContentLoaded', () => {
           termInput.value = '';
         }
         e.preventDefault();
+      } else if (e.key === 'Tab') {
+        e.preventDefault();
+        const partial = termInput.value.trim().toLowerCase();
+        if (!partial) return;
+        const matches = Object.keys(commands).filter(cmd => cmd.startsWith(partial));
+        if (matches.length === 1) {
+          termInput.value = matches[0];
+        } else if (matches.length > 1) {
+          const hintLine = document.createElement('div');
+          hintLine.className = 'term-line';
+          hintLine.innerHTML = `<div class="term-res-body" style="color: var(--apple-text-muted);">${matches.join(' &nbsp; ')}</div>`;
+          termWindow.appendChild(hintLine);
+          termWindow.scrollTop = termWindow.scrollHeight;
+        }
+      } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'l') {
+        e.preventDefault();
+        commands.clear();
+        termInput.value = '';
       }
     });
 
