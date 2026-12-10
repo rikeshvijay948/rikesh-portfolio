@@ -551,8 +551,8 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="term-res-body">
           • <strong>Email:</strong> <a href="mailto:rikeshvijay948@gmail.com" style="color:#2997ff;">rikeshvijay948@gmail.com</a><br>
           • <strong>Phone:</strong> <a href="tel:+919597981194" style="color:#30d158;">+91 95979 81194</a><br>
-          • <strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/rikesh-v-63715338a" target="_blank" style="color:#2997ff;">linkedin.com/in/rikesh-v-63715338a</a><br>
-          • <strong>GitHub:</strong> <a href="https://github.com/rikeshvijay948" target="_blank" style="color:#2997ff;">github.com/rikeshvijay948</a>
+          • <strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/rikesh-v-63715338a" target="_blank" rel="noopener noreferrer" style="color:#2997ff;">linkedin.com/in/rikesh-v-63715338a</a><br>
+          • <strong>GitHub:</strong> <a href="https://github.com/rikeshvijay948" target="_blank" rel="noopener noreferrer" style="color:#2997ff;">github.com/rikeshvijay948</a>
         </div>`,
       'sudo hire': () => `
         <div class="term-res-body" style="color: #30d158; font-weight: 600;">
@@ -684,8 +684,8 @@ document.addEventListener('DOMContentLoaded', () => {
       { name: 'Contact & Placement Connect', icon: 'fa-regular fa-paper-plane', tag: 'Connect', action: () => scrollToSection('contact') },
       { name: 'Copy Email Address (rikeshvijay948@gmail.com)', icon: 'fa-regular fa-envelope', tag: 'Action', action: () => copyEmailToClipboard() },
       { name: 'Call / WhatsApp (+91 95979 81194)', icon: 'fa-solid fa-phone', tag: 'Action', action: () => window.open('tel:+919597981194') },
-      { name: 'Open LinkedIn Profile', icon: 'fa-brands fa-linkedin', tag: 'External', action: () => window.open('https://www.linkedin.com/in/rikesh-v-63715338a', '_blank') },
-      { name: 'Open GitHub Profile', icon: 'fa-brands fa-github', tag: 'External', action: () => window.open('https://github.com/rikeshvijay948', '_blank') }
+      { name: 'Open LinkedIn Profile', icon: 'fa-brands fa-linkedin', tag: 'External', action: () => window.open('https://www.linkedin.com/in/rikesh-v-63715338a', '_blank', 'noopener,noreferrer') },
+      { name: 'Open GitHub Profile', icon: 'fa-brands fa-github', tag: 'External', action: () => window.open('https://github.com/rikeshvijay948', '_blank', 'noopener,noreferrer') }
     ];
 
     let selectedIndex = 0;
@@ -717,6 +717,9 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         list.appendChild(li);
       });
+
+      const activeItem = list.querySelector('.spotlight-item.selected');
+      activeItem?.scrollIntoView({ block: 'nearest' });
     };
 
     const openPalette = () => {
@@ -784,10 +787,12 @@ document.addEventListener('DOMContentLoaded', () => {
     input.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowDown') {
         e.preventDefault();
+        if (!currentFiltered.length) return;
         selectedIndex = (selectedIndex + 1) % currentFiltered.length;
         renderList(currentFiltered);
       } else if (e.key === 'ArrowUp') {
         e.preventDefault();
+        if (!currentFiltered.length) return;
         selectedIndex = (selectedIndex - 1 + currentFiltered.length) % currentFiltered.length;
         renderList(currentFiltered);
       } else if (e.key === 'Enter') {
