@@ -6,6 +6,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ---
 
+## [1.2.10] - 2026-12-10
+
+### Added
+- **Semantic ARIA Tablist & Filter States**:
+  - Added `role="tablist"`, `role="tab"`, `role="tabpanel"`, `aria-controls`, and dynamic `aria-selected` synchronization for the hero code card tabs in `index.html` and `script.js`.
+  - Added `role="group"` and live `aria-pressed` state syncing across Skills and Projects filter button groups.
+- **Documentation Sync (`README.md`)**:
+  - Updated Featured Projects list to all 5 current systems (including Taskflow Pro and EstateHub) and linked all engineering guides in `docs/`.
+
+### Fixed
+- **Command Palette Navigation & Link Security**:
+  - Guarded against modulo-by-zero (`NaN`) when pressing `ArrowUp`/`ArrowDown` on empty search results and ensured highlighted items scroll smoothly into view (`scrollIntoView({ block: 'nearest' })`).
+  - Added `rel="noopener noreferrer"` and `'noopener,noreferrer'` flags to external links rendered in the terminal `contact` output and Command Palette `window.open` handlers.
+
 ## [1.2.9] - 2026-12-02
 
 ### Added
