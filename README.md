@@ -8,14 +8,15 @@ A professional, high-performance portfolio website engineered for **Rikesh V** (
 
 ## 🚀 Key Features
 - **Apple Pro & Clean Developer Aesthetics**: Frosted glassmorphism, responsive UI, titanium dark theme, and single pinned glass navbar.
-- **Featured Projects Showcase**:
+- **Featured Projects Showcase (5 Live Case Studies)**:
   1. **AI-Powered Breed Recognition for Indian Cattle & Buffaloes** (Deep Learning, Computer Vision, FastAPI, React.js, TensorFlow/PyTorch)
   2. **ResQNet — Real-Time Disaster Management System** (Node.js, Express.js, MongoDB Atlas, RESTful APIs, RBAC)
-  3. **Modern E-Commerce Web Application** (React.js, Interactive Catalog, Cart Management, LocalStorage)
-  4. **Interactive To-Do List & Task Management App** (Task Categorization, Priority Filters, LocalStorage)
+  3. **Taskflow Pro — Dynamic Productivity & To-Do Suite** (Vanilla JS DOM Engine, Kanban/Matrix/Calendar, Pomodoro Focus Timer, Web Audio API)
+  4. **EstateHub — Real Estate Listing & Discovery Portal** (Multi-Facet Search, Grid/List Switcher, Property Comparisons, Client Reviews)
+  5. **Modern E-Commerce Web Application** (React.js, Interactive Catalog, Cart Management, LocalStorage)
 - **Deep-Dive Architecture Modals**: Technical breakdowns, architectural overviews, and repository links for each project.
-- **Interactive Developer Console**: An in-page interactive shell supporting commands like `help`, `about`, `education`, `skills`, `projects`, `certifications`, `contact`, and `sudo hire`.
-- **Command Palette (`Ctrl+K` / `⌘K`)**: Fast keyboard-driven search and navigation across all sections.
+- **Interactive Developer Console**: An in-page interactive shell supporting `help`, `about`, `education`, `skills`, `projects`, `certifications`, `contact`, `whoami`, `uname`, `sudo hire`, `Tab` autocomplete, and `Ctrl+L` clear.
+- **Command Palette (`Ctrl+K` / `⌘K` / `?`)**: Fast keyboard-driven search and navigation across all sections and external links.
 - **Verified Credentials**: NPTEL IoT & Cloud Computing, PSG Tech React Workshop, CSC Diploma in C (DCP), Hindustan Institute of Technology Code Debugging.
 - **Direct Connect Hub**: 1-click email copy (`rikeshvijay948@gmail.com`) and local storage draft-saving contact form.
 
@@ -27,6 +28,15 @@ A professional, high-performance portfolio website engineered for **Rikesh V** (
 - **Web & Backend**: FastAPI, Node.js, Express.js, React.js, HTML5, CSS3
 - **Databases & Cloud**: MongoDB Atlas, Firebase, IoT & Cloud Computing
 - **Tools**: VS Code, Git & GitHub, Figma, Canva, Microsoft Excel, Code Debugging & Optimization
+
+---
+
+## 📚 Engineering Documentation
+- [System Architecture](docs/ARCHITECTURE.md)
+- [REST APIs & Data Contracts](docs/API_INTEGRATIONS.md)
+- [Keyboard Shortcuts & Interactive CLI](docs/KEYBOARD_SHORTCUTS.md)
+- [Deployment & CI/CD](docs/DEPLOYMENT.md)
+- [Testing & Verification Matrix](docs/TESTING.md)
 
 ---
 
