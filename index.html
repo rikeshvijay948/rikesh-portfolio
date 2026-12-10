@@ -223,10 +223,10 @@
                   <span class="traffic-light light-minimize"></span>
                   <span class="traffic-light light-zoom"></span>
                 </div>
-                <div class="macos-tab-group">
-                  <button class="macos-tab-btn active" data-tab="developer">Rikesh.py</button>
-                  <button class="macos-tab-btn" data-tab="stack">Stack.json</button>
-                  <button class="macos-tab-btn" data-tab="philosophy">AgentPipeline.py</button>
+                <div class="macos-tab-group" role="tablist" aria-label="Developer profile code snippets">
+                  <button type="button" class="macos-tab-btn active" data-tab="developer" role="tab" aria-selected="true" aria-controls="pane-developer">Rikesh.py</button>
+                  <button type="button" class="macos-tab-btn" data-tab="stack" role="tab" aria-selected="false" aria-controls="pane-stack">Stack.json</button>
+                  <button type="button" class="macos-tab-btn" data-tab="philosophy" role="tab" aria-selected="false" aria-controls="pane-philosophy">AgentPipeline.py</button>
                 </div>
                 <button id="copy-hero-code-btn" class="macos-copy-code-btn" type="button" aria-label="Copy code snippet to clipboard" title="Copy code snippet">
                   <i class="fa-regular fa-copy"></i>
@@ -236,7 +236,7 @@
               <!-- Window Body -->
               <div class="macos-window-body">
                 <!-- Pane 1: Rikesh.py -->
-                <div id="pane-developer" class="code-pane active">
+                <div id="pane-developer" class="code-pane active" role="tabpanel" aria-label="Rikesh.py">
                   <span class="apple-kw">class</span> <span class="apple-fn">ComputerScienceStudent</span>:<br />
                   &nbsp;&nbsp;<span class="apple-prop">name</span> = <span class="apple-str">"Rikesh V"</span><br />
                   &nbsp;&nbsp;<span class="apple-prop">college</span> = <span class="apple-str">"K.S.R. College of Engineering"</span><br />
@@ -251,7 +251,7 @@
                 </div>
 
                 <!-- Pane 2: Stack.json -->
-                <div id="pane-stack" class="code-pane">
+                <div id="pane-stack" class="code-pane" role="tabpanel" aria-label="Stack.json">
                   {<br />
                   &nbsp;&nbsp;<span class="apple-prop">"languages"</span>: [<span class="apple-str">"Python"</span>, <span class="apple-str">"C"</span>, <span class="apple-str">"Java"</span>, <span class="apple-str">"JavaScript"</span>],<br />
                   &nbsp;&nbsp;<span class="apple-prop">"ai_and_ml"</span>: [<span class="apple-str">"Deep Learning"</span>, <span class="apple-str">"Computer Vision"</span>, <span class="apple-str">"PyTorch/TensorFlow"</span>, <span class="apple-str">"AI Agents"</span>],<br />
@@ -262,7 +262,7 @@
                 </div>
 
                 <!-- Pane 3: AgentPipeline.py -->
-                <div id="pane-philosophy" class="code-pane">
+                <div id="pane-philosophy" class="code-pane" role="tabpanel" aria-label="AgentPipeline.py">
                   <span class="apple-comment"># Intelligent System Workflow Pipeline</span><br />
                   <span class="apple-kw">async def</span> <span class="apple-fn">run_intelligent_workflow</span>(input_data):<br />
                   &nbsp;&nbsp;&nbsp;&nbsp;vision_features = extract_cv_features(input_data)<br />
@@ -392,13 +392,13 @@
         </div>
 
         <!-- Segmented Filter Control -->
-        <div class="skills-tab-bar">
-          <button type="button" class="apple-segment-btn active" data-category="all">All Skills</button>
-          <button type="button" class="apple-segment-btn" data-category="languages">Languages</button>
-          <button type="button" class="apple-segment-btn" data-category="ai">AI &amp; Automation</button>
-          <button type="button" class="apple-segment-btn" data-category="web">Web &amp; Backend</button>
-          <button type="button" class="apple-segment-btn" data-category="database">Database</button>
-          <button type="button" class="apple-segment-btn" data-category="tools">Tools &amp; Concepts</button>
+        <div class="skills-tab-bar" role="group" aria-label="Filter skills by category">
+          <button type="button" class="apple-segment-btn active" data-category="all" aria-pressed="true">All Skills</button>
+          <button type="button" class="apple-segment-btn" data-category="languages" aria-pressed="false">Languages</button>
+          <button type="button" class="apple-segment-btn" data-category="ai" aria-pressed="false">AI &amp; Automation</button>
+          <button type="button" class="apple-segment-btn" data-category="web" aria-pressed="false">Web &amp; Backend</button>
+          <button type="button" class="apple-segment-btn" data-category="database" aria-pressed="false">Database</button>
+          <button type="button" class="apple-segment-btn" data-category="tools" aria-pressed="false">Tools &amp; Concepts</button>
         </div>
 
         <!-- Skills Grid -->
@@ -546,10 +546,10 @@
         </div>
 
         <!-- Project Filter Buttons -->
-        <div class="project-filter-strip">
-          <button type="button" class="apple-segment-btn active" data-filter="all">All Projects (5)</button>
-          <button type="button" class="apple-segment-btn" data-filter="ai">AI &amp; Deep Learning</button>
-          <button type="button" class="apple-segment-btn" data-filter="fullstack">Web &amp; Full-Stack</button>
+        <div class="project-filter-strip" role="group" aria-label="Filter projects by category">
+          <button type="button" class="apple-segment-btn active" data-filter="all" aria-pressed="true">All Projects (5)</button>
+          <button type="button" class="apple-segment-btn" data-filter="ai" aria-pressed="false">AI &amp; Deep Learning</button>
+          <button type="button" class="apple-segment-btn" data-filter="fullstack" aria-pressed="false">Web &amp; Full-Stack</button>
         </div>
 
         <!-- Dynamic Projects Grid -->

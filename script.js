@@ -276,10 +276,14 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.addEventListener('click', () => {
         const targetTab = btn.getAttribute('data-tab');
 
-        tabBtns.forEach(b => b.classList.remove('active'));
+        tabBtns.forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
         tabPanes.forEach(p => p.classList.remove('active'));
 
         btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
         const activePane = document.getElementById(`pane-${targetTab}`);
         if (activePane) activePane.classList.add('active');
       });
@@ -313,8 +317,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     segmentBtns.forEach(btn => {
       btn.addEventListener('click', () => {
-        segmentBtns.forEach(b => b.classList.remove('active'));
+        segmentBtns.forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-pressed', 'false');
+        });
         btn.classList.add('active');
+        btn.setAttribute('aria-pressed', 'true');
 
         const category = btn.getAttribute('data-category');
 
@@ -390,8 +398,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     filterBtns.forEach(btn => {
       btn.addEventListener('click', () => {
-        filterBtns.forEach(b => b.classList.remove('active'));
+        filterBtns.forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-pressed', 'false');
+        });
         btn.classList.add('active');
+        btn.setAttribute('aria-pressed', 'true');
         const cat = btn.getAttribute('data-filter');
         renderProjects(cat);
       });
