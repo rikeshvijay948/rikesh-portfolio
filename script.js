@@ -303,7 +303,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const activePane = document.querySelector('.code-pane.active');
       if (!activePane) return;
       const codeText = activePane.innerText || activePane.textContent || '';
-      navigator.clipboard.writeText(codeText.trim())
+      copyToClipboard(codeText.trim())
         .then(() => {
           copyCodeBtn.innerHTML = '<i class="fa-solid fa-check" style="color: #30d158;"></i>';
           window.showToast?.('Code snippet copied to clipboard!', 'success');
@@ -850,7 +850,11 @@ document.addEventListener('DOMContentLoaded', () => {
         subject: subjectInput?.value || '',
         message: messageInput.value || ''
       };
-      localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+      try {
+        localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+      } catch (err) {
+        console.warn('LocalStorage draft save failed', err);
+      }
     };
 
     [nameInput, emailInput, subjectInput, messageInput].forEach(inp => {
@@ -892,8 +896,15 @@ document.addEventListener('DOMContentLoaded', () => {
       setTimeout(() => {
         showToast(`Message sent successfully. Thank you, ${name}!`, 'success');
         form.reset();
-        localStorage.removeItem(DRAFT_KEY);
-        if (charCounter) charCounter.textContent = '0 / 500';
+        try {
+          localStorage.removeItem(DRAFT_KEY);
+        } catch (err) {
+          console.warn('LocalStorage draft clear failed', err);
+        }
+        if (charCounter) {
+          charCounter.textContent = '0 / 500';
+          charCounter.style.color = 'var(--apple-text-muted)';
+        }
 
         if (submitBtn) {
           submitBtn.disabled = false;
@@ -943,11 +954,18 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   // ==========================================================================
-  // 11. 1-CLICK COPY EMAIL
+  // 11. 1-CLICK COPY EMAIL & CLIPBOARD HELPER
   // ==========================================================================
+  const copyToClipboard = (text) => {
+    if (!navigator.clipboard?.writeText) {
+      return Promise.reject(new Error('Clipboard API unavailable'));
+    }
+    return navigator.clipboard.writeText(text);
+  };
+
   window.copyEmailToClipboard = () => {
     const email = 'rikeshvijay948@gmail.com';
-    navigator.clipboard.writeText(email)
+    copyToClipboard(email)
       .then(() => {
         showToast('Email (rikeshvijay948@gmail.com) copied to clipboard!', 'success');
       })
