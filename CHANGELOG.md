@@ -6,6 +6,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ---
 
+## [1.2.11] - 2026-12-17
+
+### Added
+- **Documentation Sync (`docs/TESTING.md`, `docs/ARCHITECTURE.md`)**:
+  - Updated QA checklist and architecture module overview with accessibility landmarks, `prefers-reduced-motion` support, and Developer Console commands.
+
+### Fixed
+- **Reduced Motion Compliance (`script.js`)**:
+  - Disabled continuous hero typing animation and switched programmatic scrolling (`scrollToSection`, back-to-top) to `'auto'` when `(prefers-reduced-motion: reduce)` matches.
+- **Storage & Clipboard Resilience (`script.js`)**:
+  - Wrapped `localStorage.setItem` / `removeItem` calls in `try/catch` to guard against private-browsing quota/security errors.
+  - Extracted shared `copyToClipboard` helper with `navigator.clipboard?.writeText` availability checks.
+
 ## [1.2.10] - 2026-12-10
 
 ### Added
