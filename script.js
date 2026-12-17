@@ -9,6 +9,10 @@
 document.addEventListener('DOMContentLoaded', () => {
   'use strict';
 
+  const prefersReducedMotion = () => Boolean(
+    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
+
   // --- Curated Project Data Store ---
   const PROJECTS_DATA = [
     {
@@ -147,6 +151,11 @@ document.addEventListener('DOMContentLoaded', () => {
       'Full-Stack Web Systems (FastAPI / Node)'
     ];
 
+    if (prefersReducedMotion()) {
+      typingElement.textContent = roles[0];
+      return;
+    }
+
     let roleIndex = 0;
     let charIndex = 0;
     let isDeleting = false;
@@ -243,7 +252,7 @@ document.addEventListener('DOMContentLoaded', () => {
     handleScroll();
 
     backToTopBtn?.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
     });
 
     if (mobileToggle && mobileDrawer) {
@@ -960,7 +969,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const scrollToSection = (sectionId) => {
     const section = document.getElementById(sectionId);
     if (section) {
-      section.scrollIntoView({ behavior: 'smooth' });
+      section.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
     }
   };
 
