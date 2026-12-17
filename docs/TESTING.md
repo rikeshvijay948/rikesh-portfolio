@@ -35,6 +35,11 @@
 - [x] **Top Glass Navigation Bar**: Transitions background opacity on scroll past 30px (`.scrolled`).
 - [x] **Reading Scroll Progress**: Pinned 3px gradient indicator tracks scroll position from 0% to 100%.
 - [x] **Back-to-Top Button**: Smoothly fades in at > 400px scroll depth and scrolls viewport to `(0, 0)`.
+- [x] **Accessibility & Reduced Motion**:
+  - [x] Skip-to-content link reveals on `Tab` focus and moves focus to `#main-content`.
+  - [x] Hero code tabs (`role="tablist"`) and Skills/Projects filter chips update `aria-selected` / `aria-pressed` dynamically.
+  - [x] Modals sync `aria-hidden` and restore trigger focus on close (`Escape` or close button).
+  - [x] `prefers-reduced-motion: reduce` disables continuous hero typing animation and switches programmatic scrolling to `auto`.
 - [x] **Hero Code Inspector**:
   - [x] Tab switching between `Rikesh.py`, `Stack.json`, and `AgentPipeline.py`.
   - [x] 1-Click code snippet copy button with checkmark icon and toast notification feedback.
@@ -42,14 +47,14 @@
   - [x] Dynamic modal overlay opens for all 5 projects (*Cattle AI*, *ResQNet*, *Taskflow Pro*, *EstateHub*, *E-Commerce*).
   - [x] `Escape` key and backdrop click dismiss the sheet.
 - [x] **Command Palette (`Ctrl+K` / `⌘K` / `?`)**:
-  - [x] Keyboard arrow navigation (`ArrowUp` / `ArrowDown`).
+  - [x] Keyboard arrow navigation (`ArrowUp` / `ArrowDown`) with `scrollIntoView` and empty-result guard.
   - [x] Search filter matches sections, actions, and project names.
 - [x] **Interactive Console REPL**:
-  - [x] Commands `help`, `about`, `education`, `skills`, `projects`, `contact`, `sudo hire`, `clear`.
-  - [x] History traversal with `ArrowUp` and `ArrowDown`.
+  - [x] Commands `help`, `about`, `education`, `skills`, `projects`, `certifications`, `contact`, `whoami`, `uname`, `sudo hire`, `date`, `echo`, and `clear`.
+  - [x] `Tab` prefix autocomplete, `Ctrl+L` viewport clear, and history traversal (`ArrowUp` / `ArrowDown`).
 - [x] **Contact Draft Auto-Save**:
-  - [x] Form input values persist to browser `LocalStorage`.
-  - [x] Draft is cleared after successful submission.
+  - [x] Form input values persist safely to browser `LocalStorage` with error guards.
+  - [x] Draft is cleared after successful submission and character counter resets cleanly.
 
 ---
 
